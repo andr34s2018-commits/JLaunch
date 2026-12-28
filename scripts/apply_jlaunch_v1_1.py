@@ -4,7 +4,7 @@ import re
 manifest = Path("app_pojavlauncher/src/main/AndroidManifest.xml")
 xml = manifest.read_text()
 for activity in ("TestStorageActivity", "LauncherActivity"):
-    pattern = rf'(<activity\s+[^>]*android:name="\.{activity}"[^>]*)(>)'
+    pattern = rf'(<activity\s+[^>]*android:name="\.{activity}"[^>]*?)(\s*/?>)'
     xml, count = re.subn(
         pattern,
         lambda m: re.sub(r'\s+android:screenOrientation="[^"]+"', '', m.group(1))
