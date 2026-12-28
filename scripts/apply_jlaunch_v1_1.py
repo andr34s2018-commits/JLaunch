@@ -43,6 +43,7 @@ auth_select.write_text(auth)
 # Restrict the version picker and launch validation to Minecraft Java 1.8.1.
 version_adapter = Path("app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/profiles/VersionListAdapter.java")
 va = version_adapter.read_text()
+va = va.replace('import java.util.Arrays;\n', 'import java.util.ArrayList;\nimport java.util.Arrays;\n')
 va = va.replace('item -> item.type.equals("release")', 'item -> item.type.equals("release") && item.id.equals("1.8.1")')
 va = va.replace('item -> item.type.equals("snapshot")', 'item -> false')
 va = va.replace('item -> item.type.equals("old_beta")', 'item -> false')
