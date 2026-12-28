@@ -1,4 +1,4 @@
-name: JLaunch Android Debug APK
+name: JLaunch 1.2 Beta Android APK
 
 on:
   workflow_dispatch:
@@ -39,7 +39,7 @@ jobs:
           distribution: temurin
           java-version: "21"
 
-      - name: Apply JLaunch v1.1 Beta configuration
+      - name: Apply JLaunch 1.2 Beta configuration
         working-directory: launcher-src
         run: python3 ../scripts/apply_jlaunch_v1_1.py
 
@@ -80,7 +80,7 @@ jobs:
       - name: Upload JLaunch Debug APK
         uses: actions/upload-artifact@v5
         with:
-          name: JLaunch-debug-apk
+          name: JLaunch-1.2-beta-apk
           path: launcher-src/app_pojavlauncher/build/outputs/apk/debug/*.apk
           if-no-files-found: error
           retention-days: 14
