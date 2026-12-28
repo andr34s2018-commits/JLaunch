@@ -39,3 +39,46 @@ auth = auth.replace("import static net.kdt.pojavlaunch.Tools.hasNoOnlineProfileD
 auth = auth.replace('mLocalButton.setOnClickListener(v -> hasNoOnlineProfileDialog(requireActivity(), () -> Tools.swapFragment(requireActivity(), LocalLoginFragment.class, LocalLoginFragment.TAG, null)));',
                     'mLocalButton.setOnClickListener(v -> Tools.swapFragment(requireActivity(), LocalLoginFragment.class, LocalLoginFragment.TAG, null));')
 auth_select.write_text(auth)
+
+# Restrict the version picker and launch validation to Minecraft Java 1.8.1.
+version_adapter = Path("app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/profiles/VersionListAdapter.java")
+va = version_adapter.read_text()
+va = va.replace('item -> item.type.equals("release")', 'item -> item.type.equals("release") && item.id.equals("1.8.1")')
+va = va.replace('item -> item.type.equals("snapshot")', 'item -> false')
+va = va.replace('item -> item.type.equals("old_beta")', 'item -> false')
+va = va.replace('item -> item.type.equals("old_alpha")', 'item -> false')
+old_installed = '''        mInstalledVersions = new File(Tools.DIR_GAME_NEW + "/versions").list();
+        if(mInstalledVersions != null)
+            Arrays.sort(mInstalledVersions);'''
+new_installed = '''        String[] installedVersions = new File(Tools.DIR_GAME_NEW + "/versions").list();
+        if (installedVersions == null) {
+            mInstalledVersions = null;
+        } else {
+            List<String> supportedVersions = new ArrayList<>();
+            for (String version : installedVersions) {
+                if ("1.8.1".equals(version)) supportedVersions.add(version);
+            }
+            mInstalledVersions = supportedVersions.toArray(new String[0]);
+            Arrays.sort(mInstalledVersions);
+        }'''
+if old_installed not in va:
+    raise SystemExit("Could not safely filter installed versions")
+va = va.replace(old_installed, new_installed)
+version_adapter.write_text(va)
+
+launcher_activity = Path("app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/LauncherActivity.java")
+la = launcher_activity.read_text()
+needle = '''        if (prof == null || prof.lastVersionId == null || "Unknown".equals(prof.lastVersionId)){
+            Toast.makeText(this, R.string.error_no_version, Toast.LENGTH_LONG).show();
+            return false;
+        }
+'''
+replacement = needle + '''        if (!"1.8.1".equals(prof.lastVersionId)) {
+            Toast.makeText(this, "JLaunch Beta supports Minecraft Java 1.8.1 only.", Toast.LENGTH_LONG).show();
+            return false;
+        }
+'''
+if needle not in la:
+    raise SystemExit("Could not safely add Minecraft 1.8.1 launch guard")
+la = la.replace(needle, replacement, 1)
+launcher_activity.write_text(la)
