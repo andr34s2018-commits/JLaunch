@@ -1,28 +1,33 @@
 # JLaunch
 
-JLaunch is an Android launcher project for Minecraft: Java Edition 1.8.1.
+JLaunch is an Android launcher for Minecraft: Java Edition, with support for multiple game versions.
 
-## Download JLaunch 1.1 Beta
+## JLaunch 1.2 Beta
 
-**[Download JLaunch 1.1 Beta APK from GitHub Releases](https://github.com/andr34s2018-commits/JLaunch/releases/latest)**
+Open [GitHub Releases](https://github.com/andr34s2018-commits/JLaunch/releases) for beta builds and APK assets.
 
-The APK is attached directly to the **pre-release**. Open the release and download the APK under **Assets**.
+## Version support
+
+- Official releases and snapshots from the Minecraft version catalogue
+- Legacy beta and alpha entries exposed by the upstream version catalogue
+- Installed custom version profiles, including compatible Forge and Fabric profiles
+- Existing upstream mod-loader and modpack installation flows
+
+Import compatibility depends on the package type and its required version metadata, libraries, assets, and loader files. Arbitrary archives or standalone JAR files are not guaranteed to be importable or launchable automatically.
 
 ## Build
 
-GitHub Actions checks out the Amethyst Android launcher engine, applies JLaunch branding and the v1.1 Beta configuration, then builds a debug APK.
+GitHub Actions checks out the Amethyst Android launcher engine, applies JLaunch branding and configuration, then builds a debug APK.
 
 Open [GitHub Actions](https://github.com/andr34s2018-commits/JLaunch/actions) to view build history.
 
-## v1.1 Beta scope
+## Branding and controls
 
-- App branding: JLaunch 1.1 Beta
+- App name: JLaunch
+- Package ID: com.jlaunch.android
 - Landscape orientation
 - Offline/local account creation
-- Minecraft Java Edition 1.8.1 selection and launch restriction
-- Native Amethyst touch controls and gamepad support
-
-This is a beta build. Test it on your device and report issues before treating it as a stable release.
+- Native touch controls and gamepad support from the launcher engine
 
 ## Engine and license
 
