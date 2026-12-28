@@ -21,3 +21,21 @@ g, count = re.subn(r'versionName\s+getVersionName\(\)', 'versionName "1.1-beta"'
 if count != 1:
     raise SystemExit("Could not safely set app versionName to 1.1-beta")
 gradle.write_text(g)
+
+# Enable local/offline account creation without requiring an existing Microsoft account.
+local_login = Path("app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/fragments/LocalLoginFragment.java")
+ll = local_login.read_text()
+ll = ll.replace("import static net.kdt.pojavlaunch.Tools.hasOnlineProfile;\\n\\n", "")
+ll = ll.replace('''        // This is overkill but meh
+        if (!hasOnlineProfile()){
+            Tools.swapFragment(requireActivity(), MainMenuFragment.class, MainMenuFragment.TAG, null);
+        }
+''', "")
+local_login.write_text(ll)
+
+auth_select = Path("app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/fragments/SelectAuthFragment.java")
+auth = auth_select.read_text()
+auth = auth.replace("import static net.kdt.pojavlaunch.Tools.hasNoOnlineProfileDialog;\\n\\n", "")
+auth = auth.replace('mLocalButton.setOnClickListener(v -> hasNoOnlineProfileDialog(requireActivity(), () -> Tools.swapFragment(requireActivity(), LocalLoginFragment.class, LocalLoginFragment.TAG, null)));',
+                    'mLocalButton.setOnClickListener(v -> Tools.swapFragment(requireActivity(), LocalLoginFragment.class, LocalLoginFragment.TAG, null));')
+auth_select.write_text(auth)
