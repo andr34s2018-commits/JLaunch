@@ -17,8 +17,7 @@ manifest.write_text(xml)
 
 gradle = Path("app_pojavlauncher/build.gradle")
 g = gradle.read_text()
-g, count = re.subn(r'versionName\s+["\'][^"\']+["\']', 'versionName "1.1-beta"', g, count=1)
-if count == 1:
-    gradle.write_text(g)
-else:
-    print("No versionName declaration found; app label branding will identify the beta build.")
+g, count = re.subn(r'versionName\s+getVersionName\(\)', 'versionName "1.1-beta"', g, count=1)
+if count != 1:
+    raise SystemExit("Could not safely set app versionName to 1.1-beta")
+gradle.write_text(g)
