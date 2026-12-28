@@ -2,20 +2,32 @@
 
 JLaunch is an Android launcher project for Minecraft: Java Edition 1.8.1.
 
+## Download JLaunch 1.1 Beta
+
+**Latest successful build:** [JLaunch 1.1 Beta — download APK](https://github.com/andr34s2018-commits/JLaunch/actions/runs/52240825399)
+
+1. Open the build page above.
+2. Scroll to **Artifacts**.
+3. Download **JLaunch-debug-apk** and extract the ZIP to get the APK.
+
+> This is a GitHub Actions build artifact, not a permanent GitHub Release. Artifacts expire after the retention period shown by GitHub.
+
 ## Build
 
-GitHub Actions checks out the Amethyst Android launcher engine, applies JLaunch branding, and builds a debug APK.
+GitHub Actions checks out the Amethyst Android launcher engine, applies JLaunch branding and the v1.1 Beta configuration, then builds a debug APK.
 
-Open **Actions → JLaunch Android Debug APK** to monitor builds. Download the `JLaunch-debug-apk` artifact after a successful run.
+Open [GitHub Actions](https://github.com/andr34s2018-commits/JLaunch/actions) to view build history.
 
-## First launch
+## v1.1 Beta scope
 
-Minecraft Java Edition requires a Microsoft account that owns Minecraft: Java Edition. Sign in with your own account in the launcher. Game files are downloaded from official game services; this project does not bundle proprietary Minecraft assets.
+- App branding: JLaunch 1.1 Beta
+- Landscape orientation
+- Offline/local account creation
+- Minecraft Java Edition 1.8.1 selection and launch restriction
+- Native Amethyst touch controls and gamepad support
+
+This is a beta build. Test it on your device and report issues before treating it as a stable release.
 
 ## Engine and license
 
 The launcher engine is based on [Amethyst Android](https://github.com/AngelAuraMC/Amethyst-Android), licensed under LGPL-3.0. See the upstream repository for license notices and source obligations.
-
-## Current milestone
-
-The initial CI milestone builds a branded Android launcher. Automatic first-run selection and launch of Minecraft 1.8.1 still need to be implemented and verified after the first APK build.
