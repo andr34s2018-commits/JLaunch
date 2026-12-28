@@ -7,6 +7,7 @@ on:
     paths:
       - ".github/workflows/android.yml"
       - "README.md"
+      - "scripts/**"
 
 permissions:
   contents: read
@@ -38,6 +39,10 @@ jobs:
           distribution: temurin
           java-version: "21"
 
+      - name: Apply JLaunch v1.1 Beta configuration
+        working-directory: launcher-src
+        run: python3 ../scripts/apply_jlaunch_v1_1.py
+
       - name: Brand application as JLaunch
         working-directory: launcher-src
         shell: bash
@@ -47,7 +52,7 @@ jobs:
           p = Path("app_pojavlauncher/build.gradle")
           s = p.read_text()
           s = s.replace("org.angelauramc.amethyst", "com.jlaunch.android")
-          s = s.replace('resValue "string", "app_name", "Amethyst (Debug)"', 'resValue "string", "app_name", "JLaunch"')
+          s = s.replace('resValue "string", "app_name", "Amethyst (Debug)"', 'resValue "string", "app_name", "JLaunch 1.1 Beta"')
           s = s.replace('resValue "string", "app_short_name", "Amethyst (Debug)"', 'resValue "string", "app_short_name", "JLaunch"')
           s = s.replace('resValue "string", "app_name", "Amethyst"', 'resValue "string", "app_name", "JLaunch"')
           s = s.replace('resValue "string", "app_short_name", "Amethyst"', 'resValue "string", "app_short_name", "JLaunch"')
