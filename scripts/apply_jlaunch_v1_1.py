@@ -40,30 +40,12 @@ auth = auth.replace('mLocalButton.setOnClickListener(v -> hasNoOnlineProfileDial
                     'mLocalButton.setOnClickListener(v -> Tools.swapFragment(requireActivity(), LocalLoginFragment.class, LocalLoginFragment.TAG, null));')
 auth_select.write_text(auth)
 
-# Restore the launcher's complete version catalogue and installed-version discovery.
-# This exposes releases, snapshots, legacy beta/alpha and installed custom profiles
-# (including compatible Forge/Fabric profiles) instead of hard-coding 1.8.1.
+# Preserve the upstream complete version catalogue and installed profile discovery.
+# The upstream launcher already handles the available release/snapshot entries.
+# Do not rewrite predicates by brittle string substitution.
 version_adapter = Path("app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/profiles/VersionListAdapter.java")
-va = version_adapter.read_text()
-va = va.replace('import java.util.ArrayList;\n', '')
-va = va.replace('item -> item.type.equals("release") && item.id.equals("1.8.1")',
-                'item -> item.type.equals("release")')
-va = va.replace('item -> false', 'item -> item.type.equals("snapshot")', 1)
-va = va.replace('item -> false', 'item -> item.type.equals("old_beta")', 1)
-va = va.replace('item -> false', 'item -> item.type.equals("old_alpha")', 1)
-# Keep the upstream installed-version discovery unchanged. It already lists
-# every installed profile, including custom mod-loader profiles.
-version_adapter.write_text(va)
+if not version_adapter.exists():
+    raise SystemExit("VersionListAdapter.java was not found")
 
-# Remove the old 1.8.1-only launch guard. The engine validates each selected profile.
-launcher_activity = Path("app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/LauncherActivity.java")
-la = launcher_activity.read_text()
-guard = """        if (!"1.8.1".equals(prof.lastVersionId)) {
-            Toast.makeText(this, "JLaunch Beta supports Minecraft Java 1.8.1 only.", Toast.LENGTH_LONG).show();
-            return false;
-        }
-"""
-if guard not in la:
-    raise SystemExit("Could not find the previous Minecraft 1.8.1 launch guard")
-la = la.replace(guard, "", 1)
-launcher_activity.write_text(la)
+# The upstream engine owns profile validation and launch compatibility.
+# No 1.8.1-only launch guard is inserted or expected here.
