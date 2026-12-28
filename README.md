@@ -4,13 +4,9 @@ JLaunch is an Android launcher project for Minecraft: Java Edition 1.8.1.
 
 ## Download JLaunch 1.1 Beta
 
-**Latest successful build:** [JLaunch 1.1 Beta — download APK](https://github.com/andr34s2018-commits/JLaunch/actions/runs/52240825399)
+**[Download JLaunch 1.1 Beta APK from GitHub Releases](https://github.com/andr34s2018-commits/JLaunch/releases/latest)**
 
-1. Open the build page above.
-2. Scroll to **Artifacts**.
-3. Download **JLaunch-debug-apk** and extract the ZIP to get the APK.
-
-> This is a GitHub Actions build artifact, not a permanent GitHub Release. Artifacts expire after the retention period shown by GitHub.
+The APK is attached directly to the **pre-release**. Open the release and download the APK under **Assets**.
 
 ## Build
 
