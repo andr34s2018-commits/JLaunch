@@ -51,23 +51,8 @@ va = va.replace('item -> item.type.equals("release") && item.id.equals("1.8.1")'
 va = va.replace('item -> false', 'item -> item.type.equals("snapshot")', 1)
 va = va.replace('item -> false', 'item -> item.type.equals("old_beta")', 1)
 va = va.replace('item -> false', 'item -> item.type.equals("old_alpha")', 1)
-filtered_installed = """        String[] installedVersions = new File(Tools.DIR_GAME_NEW + "/versions").list();
-        if (installedVersions == null) {
-            mInstalledVersions = null;
-        } else {
-            List<String> supportedVersions = new ArrayList<>();
-            for (String version : installedVersions) {
-                if ("1.8.1".equals(version)) supportedVersions.add(version);
-            }
-            mInstalledVersions = supportedVersions.toArray(new String[0]);
-            Arrays.sort(mInstalledVersions);
-        }"""
-original_installed = """        mInstalledVersions = new File(Tools.DIR_GAME_NEW + "/versions").list();
-        if(mInstalledVersions != null)
-            Arrays.sort(mInstalledVersions);"""
-if filtered_installed not in va:
-    raise SystemExit("Could not find the previous 1.8.1 installed-version filter")
-va = va.replace(filtered_installed, original_installed)
+# Keep the upstream installed-version discovery unchanged. It already lists
+# every installed profile, including custom mod-loader profiles.
 version_adapter.write_text(va)
 
 # Remove the old 1.8.1-only launch guard. The engine validates each selected profile.
