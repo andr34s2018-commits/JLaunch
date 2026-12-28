@@ -2,7 +2,7 @@ name: Publish JLaunch Beta Pre-release
 
 on:
   workflow_run:
-    workflows: ["JLaunch Android Debug APK"]
+    workflows: ["JLaunch 1.2 Beta Android APK"]
     types: [completed]
     branches: [main]
 
@@ -18,7 +18,7 @@ jobs:
       - name: Download APK artifact from successful build
         uses: actions/download-artifact@v6
         with:
-          name: JLaunch-debug-apk
+          name: JLaunch-1.2-beta-apk
           path: dist
           github-token: ${{ secrets.GITHUB_TOKEN }}
           repository: ${{ github.repository }}
@@ -29,20 +29,22 @@ jobs:
           find dist -maxdepth 2 -type f -print
           test -n "$(find dist -type f -name '*.apk' -print -quit)"
 
-      - name: Publish JLaunch 1.1 Beta pre-release
+      - name: Publish JLaunch 1.2 Beta pre-release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.1-beta
-          name: JLaunch 1.1 Beta
+          tag_name: v1.2-beta
+          name: JLaunch 1.2 Beta
           prerelease: true
           draft: false
           generate_release_notes: false
           body: |
-            JLaunch 1.1 Beta tester build.
+            JLaunch 1.2 Beta tester build.
 
             - Android landscape orientation
             - Offline/local account creation
-            - Minecraft Java Edition 1.8.1 selection and launch restriction
+            - Official Minecraft releases and snapshots, plus legacy beta/alpha versions
+            - Installed custom profiles, including compatible Forge/Fabric profiles
+            - Version support depends on complete metadata, libraries, assets, and loader files
             - Native Amethyst touch controls and gamepad support
 
             This is a beta build. Please report issues in the repository.
