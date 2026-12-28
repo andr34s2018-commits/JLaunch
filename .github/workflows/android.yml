@@ -1,0 +1,73 @@
+name: JLaunch Android Debug APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths:
+      - ".github/workflows/android.yml"
+      - "README.md"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout JLaunch build configuration
+        uses: actions/checkout@v4
+
+      - name: Checkout Amethyst Android launcher engine
+        uses: actions/checkout@v4
+        with:
+          repository: AngelAuraMC/Amethyst-Android
+          ref: v3_openjdk
+          submodules: recursive
+          path: launcher-src
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Brand application as JLaunch
+        working-directory: launcher-src
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("app_pojavlauncher/build.gradle")
+          s = p.read_text()
+          s = s.replace("org.angelauramc.amethyst", "com.jlaunch.android")
+          s = s.replace('resValue "string", "app_name", "Amethyst (Debug)"', 'resValue "string", "app_name", "JLaunch"')
+          s = s.replace('resValue "string", "app_short_name", "Amethyst (Debug)"', 'resValue "string", "app_short_name", "JLaunch"')
+          s = s.replace('resValue "string", "app_name", "Amethyst"', 'resValue "string", "app_name", "JLaunch"')
+          s = s.replace('resValue "string", "app_short_name", "Amethyst"', 'resValue "string", "app_short_name", "JLaunch"')
+          p.write_text(s)
+          p = Path("settings.gradle")
+          s = p.read_text().replace("rootProject.name='Amethyst'", "rootProject.name='JLaunch'")
+          p.write_text(s)
+          PY
+
+      - name: Generate language list
+        working-directory: launcher-src
+        run: |
+          chmod +x scripts/languagelist_updater.sh
+          bash scripts/languagelist_updater.sh
+
+      - name: Build JLaunch Debug APK
+        working-directory: launcher-src
+        run: ./gradlew :app_pojavlauncher:assembleDebug --no-daemon
+
+      - name: Upload JLaunch Debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: JLaunch-debug-apk
+          path: launcher-src/app_pojavlauncher/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 14
